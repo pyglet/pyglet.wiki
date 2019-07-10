@@ -4,7 +4,7 @@
 
 [home](Home) | [download](Download) | [documentation](Documentation) | [contribute](Contribute)
 
-Documentation is available online, is included in the source distribution, and is available as a separate [download](Download).
+Documentation is available online, and is included in the source distribution. 
 
 Online documentation is available at [Read the docs](https://pyglet.readthedocs.org)
 
