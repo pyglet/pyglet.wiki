@@ -11,7 +11,7 @@ This will be a big release. The core of pyglet has until now been based on the f
 * Fix `text.layout.IncrementalTextLayout` for GL3 [**In Progress**]
 * New GameController API, for automatic mapping and consistent internal layout [**Done**]
 
-### Examples:
+## Examples:
 
 Due to the many changes, most of the [examples](https://github.com/pyglet/pyglet/tree/master/examples) will need some changes. 
 
@@ -120,8 +120,19 @@ This includes `3dmodel`, `astraea`, `game` (the example game), `noisy`, `program
   - Other input devices have not been tested.
   - Missing license comment.
 
-- `joystick.py` [Unknown]
-  - Unable to test as I do not own a joystick.
+- `joystick.py` [Broken]
+  - Running throws the following error:
+
+    ```py
+      File "c:/Users/Lenny Critchley/Desktop/pyglet/examples/joystick.py", line 29, in on_draw
+        glColor3f(1, 0, 0)
+      File "c:\users\lenny\desktop\pyglet\pyglet\gl\lib.py", line 106, in errcheck
+        raise GLException(msg)
+    pyglet.gl.lib.GLException: b'invalid operation'
+    ```
+
+    (Traceback shortened)
+
   - Missing valid docstring.
   - Missing license comment.
 
