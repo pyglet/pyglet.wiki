@@ -16,7 +16,7 @@ This will be a big release. The core of pyglet has until now been based on the f
 Due to the many changes, most of the [examples](https://github.com/pyglet/pyglet/tree/master/examples) will need some changes. 
 
 **TODO: Test the subfolder examples .
-This includes `3dmodel`, `astraea`, `noisy`, `programming_guide` and `soundspace`.**
+This includes `astraea`, `noisy`, `programming_guide` and `soundspace`.**
 
 - `game` subfolder [Broken]
   - Running throws the following error:
@@ -41,6 +41,17 @@ This includes `3dmodel`, `astraea`, `noisy`, `programming_guide` and `soundspace
         atlas = TextureAtlas(self.texture_width, self.texture_height, self._border)
     AttributeError: 'TextureBin' object has no attribute '_border'
 
+    ```
+- `3dmodel` subfolder [Broken]
+  - Running throws the following error:
+    
+    ```py
+    Traceback (most recent call last):
+      File "model.py", line 27, in <module>
+        glEnable(GL_LIGHTING)
+      File "/path/to/pyglet/pyglet/gl/lib.py", line 106, in errcheck
+        raise GLException(msg)
+    pyglet.gl.lib.GLException: b'invalid enumerant'
     ```
 - `apple_remote.py` [Unknown]
   - Unable to test as I do not own an apple IR remote.
