@@ -16,7 +16,7 @@ This will be a big release. The core of pyglet has until now been based on the f
 Due to the many changes, most of the [examples](https://github.com/pyglet/pyglet/tree/master/examples) will need some changes. 
 
 **TODO: Test the subfolder examples .
-This includes `astraea`, `noisy`, `programming_guide` and `soundspace`.**
+This includes `noisy`, `programming_guide` and `soundspace`.**
 
 - `game` subfolder [Broken]
   - Running throws the following error:
@@ -52,6 +52,23 @@ This includes `astraea`, `noisy`, `programming_guide` and `soundspace`.**
       File "/path/to/pyglet/pyglet/gl/lib.py", line 106, in errcheck
         raise GLException(msg)
     pyglet.gl.lib.GLException: b'invalid enumerant'
+    ```
+- `astraea` subfolder [Broken]
+  - Running throws the following error:
+    
+    ```py
+    Traceback (most recent call last):
+      File "astraea.py", line 816, in <module>
+        asteroid_sizes = [AsteroidSize('asteroid1.png', 100),
+      File "astraea.py", line 147, in __init__
+        self.img = resource.image(filename)
+      File "/path/to/pyglet/pyglet/resource.py", line 587, in image
+        identity = self._cached_images[name] = self._alloc_image(name, atlas, border)
+      File "/path/to/pyglet/pyglet/resource.py", line 526, in _alloc_image
+        return bin.add(img, border)
+      File "/path/to/pyglet/pyglet/image/atlas.py", line 274, in add
+        atlas = TextureAtlas(self.texture_width, self.texture_height, self._border)
+    AttributeError: 'TextureBin' object has no attribute '_border'
     ```
 - `apple_remote.py` [Unknown]
   - Unable to test as I do not own an apple IR remote.
