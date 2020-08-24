@@ -16,8 +16,32 @@ This will be a big release. The core of pyglet has until now been based on the f
 Due to the many changes, most of the [examples](https://github.com/pyglet/pyglet/tree/master/examples) will need some changes. 
 
 **TODO: Test the subfolder examples .
-This includes `3dmodel`, `astraea`, `game` (the example game), `noisy`, `programming_guide` and `soundspace`.**
+This includes `3dmodel`, `astraea`, `noisy`, `programming_guide` and `soundspace`.**
 
+- `game` subfolder [Broken]
+  - Running throws the following error:
+    
+    ```py
+    Traceback (most recent call last):
+      File "asteroid.py", line 2, in <module>
+        from game import asteroid, load, player, resources
+      File "/path/to/pyglet/examples/game/version5/game/__init__.py", line 1, in <module>
+        from . import load, player, resources
+      File "/path/to/pyglet/examples/game/version5/game/load.py", line 3, in <module>
+        from . import asteroid, resources, util
+      File "/path/to/pyglet/examples/game/version5/game/asteroid.py", line 2, in <module>
+        from . import physicalobject, resources
+      File "/path/to/pyglet/examples/game/version5/game/resources.py", line 15, in <module>
+        player_image = pyglet.resource.image("player.png")
+      File "/path/to/pyglet/pyglet/resource.py", line 587, in image
+        identity = self._cached_images[name] = self._alloc_image(name, atlas, border)
+      File "/path/to/pyglet/pyglet/resource.py", line 526, in _alloc_image
+        return bin.add(img, border)
+      File "/path/to/pyglet/pyglet/image/atlas.py", line 274, in add
+        atlas = TextureAtlas(self.texture_width, self.texture_height, self._border)
+    AttributeError: 'TextureBin' object has no attribute '_border'
+
+    ```
 - `apple_remote.py` [Unknown]
   - Unable to test as I do not own an apple IR remote.
   - Missing license comment.
