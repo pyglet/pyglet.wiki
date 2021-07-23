@@ -8,9 +8,5 @@ Documentation is available online, and is included in the source distribution.
 
 Online documentation is available at [Read the docs](https://pyglet.readthedocs.org)
 
-* [Stable version (1.3.x)](https://pyglet.readthedocs.org/en/pyglet-1.3-maintenance/)
 * [Development version (latest)](https://pyglet.readthedocs.org/en/latest/)
 
-Older versions:
-
-* [1.2.x](https://pyglet.readthedocs.org/en/pyglet-1.2-maintenance/)
